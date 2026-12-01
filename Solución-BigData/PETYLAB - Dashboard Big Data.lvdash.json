@@ -1,0 +1,1104 @@
+{
+  "datasets": [
+    {
+      "name": "3e11525d",
+      "displayName": "kpi_demanda_capacidad",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.petylab_bd.kpi_demanda_capacidad",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "821d1a80",
+      "displayName": "kpi_demanda_mensual",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.petylab_bd.kpi_demanda_mensual",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "456fcc6b",
+      "displayName": "kpi_demanda_servicio",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.petylab_bd.kpi_demanda_servicio",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "3999535f",
+      "displayName": "kpi_duracion",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.petylab_bd.kpi_duracion",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "1e000fb7",
+      "displayName": "kpi_estados",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.petylab_bd.kpi_estados",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "072eba83",
+      "displayName": "kpi_resumen",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.petylab_bd.kpi_resumen",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "5f5b7ca2",
+      "displayName": "kpi_utilizacion",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.petylab_bd.kpi_utilizacion",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "439dc1fc",
+      "displayName": "kpi_veterinarios",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.petylab_bd.kpi_veterinarios",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "a46d910b",
+      "displayName": "Resumen general",
+      "layout": [
+        {
+          "widget": {
+            "name": "total-de-citas",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "072eba83",
+                  "fields": [
+                    {
+                      "name": "sum(total_citas)",
+                      "expression": "SUM(`total_citas`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "contentAlignment": "left",
+                "title": {
+                  "value": "<span style=\"font-size: 24px;\">Total de citas</span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_citas)",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    },
+                    "significantFigures": {
+                      "type": "all"
+                    },
+                    "hideGroupSeparator": true
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "atenciones-realizadas",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "072eba83",
+                  "fields": [
+                    {
+                      "name": "sum(atenciones_realizadas)",
+                      "expression": "SUM(`atenciones_realizadas`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "contentAlignment": "left",
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Atenciones realizadas</span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(atenciones_realizadas)",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    },
+                    "hideGroupSeparator": true
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "54f9b1ed",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "072eba83",
+                  "fields": [
+                    {
+                      "name": "sum(citas_canceladas)",
+                      "expression": "SUM(`citas_canceladas`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "contentAlignment": "left",
+                "title": {
+                  "value": "<span style=\"font-size: 24px;\">Citas canceladas</span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(citas_canceladas)",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    },
+                    "significantFigures": {
+                      "type": "all"
+                    },
+                    "hideGroupSeparator": true
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "a1e803ee",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "072eba83",
+                  "fields": [
+                    {
+                      "name": "sum(tasa_cancelacion)",
+                      "expression": "SUM(`tasa_cancelacion`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "contentAlignment": "left",
+                "title": {
+                  "value": "<span style=\"font-size: 18px;\">Tasa de cancelación</span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(tasa_cancelacion)",
+                  "formatTemplate": "{{ @formatted }} %",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "exact"
+                    },
+                    "hideGroupSeparator": true,
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "demanda-por-servicio",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "456fcc6b",
+                  "fields": [
+                    {
+                      "name": "sum(total_citas)",
+                      "expression": "SUM(`total_citas`)"
+                    },
+                    {
+                      "name": "servicio",
+                      "expression": "`servicio`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size: 24px;\">Demanda por servicio</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(total_citas)",
+                  "axis": {
+                    "title": "Total de citas"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "servicio",
+                  "axis": {
+                    "title": "Servicio"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "distribucion-citas-por-estado",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "1e000fb7",
+                  "fields": [
+                    {
+                      "name": "sum(total_citas)",
+                      "expression": "SUM(`total_citas`)"
+                    },
+                    {
+                      "name": "estado_cita",
+                      "expression": "`estado_cita`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size: 24px;\">Distribución de citas por estado</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 3
+                  }
+                ]
+              },
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "sum(total_citas)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "title": "Suma de Total de Citas"
+                  }
+                },
+                "color": {
+                  "fieldName": "estado_cita",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "CANCELADA",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        }
+                      },
+                      {
+                        "value": "PENDIENTE",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 3
+                        }
+                      },
+                      {
+                        "value": "EN ESPERA",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 2
+                        }
+                      },
+                      {
+                        "value": "ATENDIDA",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 6
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 6,
+            "height": 7
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "84bf80d3",
+      "displayName": "Personal y capacidad",
+      "layout": [
+        {
+          "widget": {
+            "name": "atenciones-por-veterinario",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "439dc1fc",
+                  "fields": [
+                    {
+                      "name": "sum(atenciones_realizadas)",
+                      "expression": "SUM(`atenciones_realizadas`)"
+                    },
+                    {
+                      "name": "id_veterinario",
+                      "expression": "`id_veterinario`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size: 24px;\">Atenciones realizadas por veterinario</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(atenciones_realizadas)",
+                  "axis": {
+                    "title": "Atenciones realizadas"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "id_veterinario",
+                  "axis": {
+                    "title": "ID de veterinario"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "cea8ae72",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3999535f",
+                  "fields": [
+                    {
+                      "name": "avg(duracion_promedio)",
+                      "expression": "AVG(`duracion_promedio`)"
+                    },
+                    {
+                      "name": "servicio",
+                      "expression": "`servicio`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "<span style=\"font-size: 24px;\">Duración promedio de atención por servicio</span>"
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 7
+                  }
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "avg(duracion_promedio)",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "formatTemplate": "{{ @formatted }} min",
+                  "axis": {
+                    "title": "Duración promedio (min)"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "servicio",
+                  "axis": {
+                    "title": "Servicio"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "demanda-mensual-de-citas",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3e11525d",
+                  "fields": [
+                    {
+                      "name": "periodo",
+                      "expression": "`periodo`"
+                    },
+                    {
+                      "name": "sum(capacidad_estimada)",
+                      "expression": "SUM(`capacidad_estimada`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size:24px\">Capacidad mensual estimada de atención</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 2
+                  }
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "periodo",
+                  "axis": {
+                    "title": "Periodo"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(capacidad_estimada)",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "axis": {
+                    "title": "Capacidad estimada (citas)"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "41bfcda9",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "5f5b7ca2",
+                  "fields": [
+                    {
+                      "name": "periodo",
+                      "expression": "`periodo`"
+                    },
+                    {
+                      "name": "avg(porcentaje_utilizacion)",
+                      "expression": "AVG(`porcentaje_utilizacion`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size:24px\">Utilización de la capacidad estimada</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "periodo",
+                  "axis": {
+                    "title": "Periodo"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(porcentaje_utilizacion)",
+                  "axis": {
+                    "title": "Utilización (%)"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "exact"
+                    }
+                  },
+                  "formatTemplate": "{{ @formatted }} %",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 8,
+            "width": 6,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "879cae84",
+      "displayName": "Tendencias temporales",
+      "layout": [
+        {
+          "widget": {
+            "name": "96827c34",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "821d1a80",
+                  "fields": [
+                    {
+                      "name": "periodo",
+                      "expression": "`periodo`"
+                    },
+                    {
+                      "name": "sum(total_citas)",
+                      "expression": "SUM(`total_citas`)"
+                    },
+                    {
+                      "name": "sum(atenciones_realizadas)",
+                      "expression": "SUM(`atenciones_realizadas`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "<span style=\"font-size: 24px;\">Evolución mensual de citas registradas y atenciones realizadas</span>"
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "periodo",
+                  "axis": {
+                    "title": "Periodo"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order"
+                    }
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "sum(total_citas)",
+                      "displayName": "Citas registradas"
+                    },
+                    {
+                      "fieldName": "sum(atenciones_realizadas)",
+                      "displayName": "Atenciones realizadas"
+                    }
+                  ],
+                  "axis": {
+                    "title": "Cantidad"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "6b803b0b",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3e11525d",
+                  "fields": [
+                    {
+                      "name": "periodo",
+                      "expression": "`periodo`"
+                    },
+                    {
+                      "name": "avg(cobertura_potencial)",
+                      "expression": "AVG(`cobertura_potencial`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size:24px\">Cobertura potencial de atención</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "periodo",
+                  "axis": {
+                    "title": "Periodo"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(cobertura_potencial)",
+                  "axis": {
+                    "title": "Cobertura potencial (min)"
+                  },
+                  "format": {
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  },
+                  "formatTemplate": "{{ @formatted }} %",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#EBEBEB",
+        "dark": "#1B2228"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FCFCFD",
+        "dark": "#232B32"
+      },
+      "widgetBorderColor": {
+        "light": "#FCFCFD",
+        "dark": "#232B32"
+      },
+      "selectionColor": {
+        "light": "#0D9488",
+        "dark": "#2DD4BF"
+      },
+      "visualizationColors": [
+        "#0D9488",
+        "#1F4E79",
+        "#2AA198",
+        "#5B8DB8",
+        "#0F5E5E",
+        "#7FCDBB"
+      ],
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED",
+      "fontSettings": {
+        "base": {
+          "fontFamily": "Inter"
+        }
+      }
+    },
+    "applyModeEnabled": false
+  }
+}
