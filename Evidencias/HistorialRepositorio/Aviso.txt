@@ -1,0 +1,8 @@
+Por indicaciones de nuestro docente, se actualizó el repositorio seguiendo sus recomendaciones.
+
+Las capturas se encuentran en orden cronologico ascendente:
+
+* Del HR-01 hasta el HR-06 pertenecen a los commits de la rama anterior (main)
+
+* Las siguientes capturas (HR-07 para adelante) pertenece a la nueva rama (prueba), donde
+se ordenó de mejor manera los materiales que usamos para el proyecto.
